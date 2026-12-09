@@ -1,0 +1,42 @@
+[server]
+# The hosted copy (GitHub + Streamlit Community Cloud): no server.address here, so the cloud can reach the app.
+fileWatcherType = "none"
+runOnSave = false
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# Sky Moons is always light (river ice, birch bark and red ochre); the same colors fill the dark slot so
+# phones and computers in dark mode stay light.
+[theme]
+base = "light"
+font = "sans-serif"
+primaryColor = "#c22a2e"
+backgroundColor = "#eaf3f9"
+secondaryBackgroundColor = "#f6ecd9"
+textColor = "#17232b"
+linkColor = "#16568f"
+
+[theme.light]
+primaryColor = "#c22a2e"
+backgroundColor = "#eaf3f9"
+secondaryBackgroundColor = "#f6ecd9"
+textColor = "#17232b"
+linkColor = "#16568f"
+
+[theme.dark]
+primaryColor = "#c22a2e"
+backgroundColor = "#eaf3f9"
+secondaryBackgroundColor = "#f6ecd9"
+textColor = "#17232b"
+linkColor = "#16568f"
+codeBackgroundColor = "#f6ecd9"
+codeTextColor = "#93301f"
+borderColor = "rgba(23, 35, 43, 0.2)"
+dataframeBorderColor = "rgba(23, 35, 43, 0.2)"
+dataframeHeaderBackgroundColor = "#f6ecd9"
+dataframeHeaderTextColor = "#93301f"

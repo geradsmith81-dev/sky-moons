@@ -1,0 +1,22 @@
+Sky Moons - Alaska Native calendars of moons, from NASA JPL astronomy
+(Lower Tanana, Middle Tanana, Tanacross, Upper Tanana and Koyukon)
+Copyright (c) 2026 Gerad Smith. All rights reserved.
+
+Sky Moons may be used free of charge only for personal, non-commercial and teaching purposes. Any other
+use, including commercial use, requires the written permission of the copyright holder. Copies given to
+others for these purposes must include this notice and THIRD_PARTY.md.
+
+This copyright covers Sky Moons' own source code, documentation and icons. It does not cover the material
+listed in THIRD_PARTY.md, which keeps its own terms: the words and quotations from the dictionaries and
+lexicons of each language and from the ethnographies cited, the rock-art drawings and passages from The
+Transformers' Rock Art Panels at Moose Creek Bluff, the calendar names and dates of The Book of Common
+Prayer (1979) and Lesser Feasts and Fasts 2024, the Alaska Department of Fish and Game season data, the
+mission history from The Alaska Native Reader and the Alaska Comity Plan map, the NASA JPL DE440s
+ephemeris, the QR code encoder in sharedcore/qr_code.py (adapted from Project Nayuki's MIT-licensed
+library), and the Python packages installed during setup (including the GeoNames town list in
+geonamescache). Nothing in this notice restricts the rights those licenses grant.
+
+NASA and JPL, the Alaska Native Language Center, the University of Alaska, The Episcopal Church, the
+Roman Catholic Church, the Orthodox Church in America, the Alaska Department of Fish and Game, GeoNames,
+Streamlit, Microsoft and Windows are names of their owners. Sky Moons is not affiliated with or endorsed
+by any of them.
