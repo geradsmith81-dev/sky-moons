@@ -22,7 +22,7 @@ See `HOW_IT_WORKS.md` for how the moons are counted, and `docs/<language>/` for 
 
 1. On github.com, create a new repository named `sky-moons`.
 2. Choose **Add file → Upload files** and drag in *everything in this folder*. Upload the `assets`, `core`, `data`, `docs`, `ephem`, `languages`, `sharedcore`, `tests` and `tools` folders as folders.
-3. Browsers often skip the hidden `.streamlit` folder. If it is missing after the upload, choose **Add file → Create new file**, type the name `.streamlit/config.toml`, and paste the *contents* of `config.toml for GitHub (paste).txt`.
+3. Browsers often skip the hidden `.streamlit` folder. If it is missing after the upload, choose **Add file → Create new file**, type the name `.streamlit/config.toml`, and paste the *contents* of `config.toml for GitHub (paste).txt`. **Do not skip this step.** Without `.streamlit/config.toml`, a phone or computer in dark mode gets Streamlit's dark theme on Sky Moons' light page (the app's own style sheet now covers most of this, but tables and some widgets still follow the theme). Whenever `.streamlit/config.toml` changes, paste the new `config.toml for GitHub (paste).txt` into it on GitHub too.
 4. At https://share.streamlit.io choose **Create app**, select the repository, branch `main` and file `app.py`. Under **Advanced settings** pick **Python 3.12**, and set the app's address to `sky-moons` (the launcher opens https://sky-moons.streamlit.app/), then **Deploy**.
 5. The first start downloads the NASA JPL file (32.7 MB) if `ephem/de440s.bsp` was not uploaded.
 

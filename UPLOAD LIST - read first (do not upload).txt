@@ -12,6 +12,9 @@ web page, keeping the folder paths:
   3. Commit the upload in one commit.
   4. Choose 'Add file' > 'Create new file', type the name .streamlit/config.toml and paste the text of
      'config.toml for GitHub (paste).txt' (its contents, not its name).
+     Do not skip this: without it, phones and computers in dark mode get Streamlit's dark theme on the
+     light page (light text on a light ground). Check afterwards that .streamlit/config.toml is listed in
+     the repository.
   5. On share.streamlit.io choose 'Create app': repository sky-moons, branch main, file app.py. Under
      'Advanced settings' pick Python 3.12, and set the app's address (custom subdomain) to sky-moons, so
      that it is https://sky-moons.streamlit.app/ (the address the home-screen launcher opens). Deploy.

@@ -135,7 +135,63 @@ def force_light(p) -> str:
     return (f'.stApp, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] '
             f'{{ background-color: {p.ICE} !important; }}\n'
             f'[data-testid="stHeader"] {{ background-color: {p.HEADER_RGBA} !important; }}\n'
-            f'[data-testid="stSidebar"] > div:first-child {{ background-color: {p.BIRCH} !important; }}\n')
+            f'[data-testid="stSidebar"] > div:first-child {{ background-color: {p.BIRCH} !important; }}\n'
+            + widgets_light(p))
+
+
+def widgets_light(p) -> str:
+    """Streamlit's own widgets in the light colors, even when the theme in .streamlit/config.toml is missing (for
+    example when GitHub's web upload skipped the hidden .streamlit folder) and the device is in dark mode, so that
+    Streamlit falls back to its dark theme: light labels, dark select boxes and dark radio buttons on the light
+    page. With config.toml in place these rules change nothing that can be seen."""
+    ink, muted, snow, birch, tan, rim = p.INK, p.MUTED, p.SNOW, p.BIRCH, p.TAN, p.RIM
+    PRIMARY = "#c22a2e"    # primaryColor in .streamlit/config.toml (the selected radio button, as with the config)
+    return f"""
+:root, .stApp {{ color-scheme: light; }}
+.stApp, [data-testid="stMain"], [data-testid="stSidebar"], [data-testid="stMarkdownContainer"],
+[data-testid="stCaptionContainer"], [data-testid="stText"], [data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label, [data-testid="stRadio"] label,
+[data-testid="stRadio"] label p, [data-testid="stCheckbox"] label, [data-testid="stCheckbox"] label p,
+[data-testid="stToggle"] label p, [data-testid="stExpander"] summary, [data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary svg, button[role="tab"] p, [data-testid="stHeader"] button,
+[data-testid="stHeader"] a, [data-testid="stHeader"] span, [data-testid="stToolbar"] button,
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{ color: {ink} !important; }}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p,
+[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipHoverTarget"] svg {{ color: {muted} !important; }}
+[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipIcon"] svg * {{ stroke: {muted} !important; }}
+[data-testid="stExpander"] details {{ border-color: {tan} !important; background-color: transparent !important; }}
+[data-testid="stExpander"] summary:hover, [data-testid="stExpander"] summary:hover p {{ color: {rim} !important; }}
+html, body {{ background-color: {p.ICE} !important; }}
+[data-testid="stRadioOption"] > div > div:first-child {{ background-color: {snow} !important;
+  box-shadow: inset 0 0 0 1px {muted} !important; }}
+[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {{ background-color: {PRIMARY} !important;
+  box-shadow: none !important; }}
+[data-testid="stRadioOption"] > div > div:first-child > div {{ background-color: {snow} !important; }}
+.react-aria-ComboBox > [role="group"], [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
+[data-testid="stTextAreaRootElement"], [data-testid="stDateInput"] [role="group"], [data-testid="stTimeInput"] [role="group"] {{
+  background-color: {birch} !important; border-color: {tan} !important; color: {ink} !important; }}
+.react-aria-ComboBox input, [data-testid="stTextInputRootElement"] input, [data-testid="stNumberInputContainer"] input,
+[data-testid="stTextAreaRootElement"] textarea, [data-testid="stDateInput"] input, [data-testid="stDateInput"] [role="group"] *,
+.react-aria-ComboBox > [role="group"] > button, [data-testid="stNumberInputContainer"] button {{ color: {ink} !important;
+  -webkit-text-fill-color: {ink} !important; }}
+.react-aria-ComboBox input::placeholder, [data-testid="stTextInputRootElement"] input::placeholder {{ color: {muted} !important;
+  -webkit-text-fill-color: {muted} !important; opacity: .8; }}
+[data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] > div, [role="listbox"], [role="dialog"],
+[data-testid="stPopoverBody"], [data-testid="stTooltipContent"] {{ background-color: {snow} !important; color: {ink} !important; }}
+[role="listbox"] [role="option"], [role="listbox"] [role="option"] *, [data-testid="stTooltipContent"] * {{
+  color: {ink} !important; }}
+[role="listbox"] [role="option"][data-focused="true"] > div, [role="listbox"] [role="option"]:hover > div {{
+  background-color: {birch} !important; }}
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-tertiary"], [data-testid="stDownloadButton"] button {{
+  background-color: {snow} !important; color: {ink} !important; border-color: {tan} !important; }}
+[data-testid="stBaseButton-secondary"] p, [data-testid="stDownloadButton"] button p {{ color: {ink} !important; }}
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primary"] * {{ color: #ffffff !important; }}
+[data-baseweb="tab-list"] {{ background-color: transparent !important; }}
+[data-baseweb="slider"] [role="slider"] {{ background-color: {PRIMARY} !important; }}
+[data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"], [data-testid="stSliderThumbValue"] {{ color: {ink} !important; }}
+[data-testid="stTable"] table, [data-testid="stTable"] th, [data-testid="stTable"] td {{ color: {ink} !important;
+  border-color: {tan} !important; }}
+"""
 
 
 def apply(p):
